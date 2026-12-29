@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string" },
+        "plan": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "lastLoginAt": { "type": "number" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "User conversation thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "selectedModelId": { "type": "string" },
+        "providerId": { "type": "string" },
+        "messageCount": { "type": "number" },
+        "totalTokens": { "type": "number" },
+        "isPinned": { "type": "boolean" },
+        "isArchived": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single chat message inside a conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string" },
+        "content": { "type": "string" },
+        "modelId": { "type": "string" },
+        "providerId": { "type": "string" },
+        "tokenCount": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "marketingTaskJson": { "type": "string" }
+      },
+      "required": ["id", "conversationId", "userId", "role", "content"]
+    },
+    "MarketingTask": {
+      "title": "MarketingTask",
+      "description": "Autonomous marketing task record",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "taskType": { "type": "string" },
+        "status": { "type": "string" },
+        "currentStep": { "type": "number" },
+        "totalSteps": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["taskId", "userId", "taskType", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Conversation threads"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages belonging to a conversation"
+    },
+    "/marketing_tasks/{taskId}": {
+      "schema": "MarketingTask",
+      "description": "Marketing agent tasks"
+    }
+  }
+}

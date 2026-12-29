@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "User": {
+      "path": "users/{userId}",
+      "properties": {
+        "userId": { "type": "string", "required": true }
+      }
+    },
+    "Conversation": {
+      "path": "users/{userId}/conversations/{conversationId}",
+      "properties": {
+        "id": { "type": "string", "required": true },
+        "userId": { "type": "string", "required": true },
+        "title": { "type": "string", "required": true }
+      }
+    },
+    "Message": {
+      "path": "users/{userId}/conversations/{conversationId}/messages/{messageId}",
+      "properties": {
+        "id": { "type": "string", "required": true },
+        "userId": { "type": "string", "required": true },
+        "content": { "type": "string", "required": true }
+      }
+    }
+  }
+}

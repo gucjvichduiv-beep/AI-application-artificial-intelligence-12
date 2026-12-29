@@ -1,0 +1,6 @@
+{
+  "name": "Aether AI",
+  "description": "Aether AI assistant with instant live voice calling, high-definition image and video generation, and conversational intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
